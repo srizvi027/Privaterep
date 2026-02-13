@@ -95,8 +95,8 @@ export default function FlipCard({ image, message, isFlipped, onFlip, index }: F
 
         .message-text {
           font-family: 'Montserrat', sans-serif;
-          font-size: clamp(0.8rem, 2vw, 1rem);
-          line-height: 1.6;
+          font-size: clamp(0.75rem, 2.5vw, 1rem);
+          line-height: 1.5;
           text-align: center;
           color: white;
           position: relative;
@@ -105,7 +105,10 @@ export default function FlipCard({ image, message, isFlipped, onFlip, index }: F
           white-space: pre-line;
           overflow-y: auto;
           max-height: 100%;
-          padding: 0.5rem;
+          padding: 1rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         .back-hearts {
@@ -130,7 +133,43 @@ export default function FlipCard({ image, message, isFlipped, onFlip, index }: F
 
         @media (max-width: 768px) {
           .flip-card {
-            height: 350px;
+            height: 380px;
+          }
+          
+          .flip-card-back {
+            padding: 1.2rem;
+          }
+          
+          .message-text {
+            font-size: clamp(0.7rem, 3vw, 0.85rem);
+            line-height: 1.4;
+            padding: 0.8rem;
+            max-height: calc(100% - 1.6rem);
+            overflow-y: auto;
+          }
+          
+          .back-heart {
+            display: none;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .flip-card {
+            height: 400px;
+          }
+          
+          .flip-card-back {
+            padding: 1rem;
+          }
+          
+          .message-text {
+            font-size: clamp(0.65rem, 3.5vw, 0.8rem);
+            line-height: 1.3;
+            padding: 0.6rem;
+            text-align: left;
+            max-height: calc(100% - 1.2rem);
+            overflow-y: scroll;
+            -webkit-overflow-scrolling: touch;
           }
         }
       `}</style>
